@@ -38,7 +38,7 @@ def check(path):
     H,W=F.shape[:2]
     M,L,a,b=fg_mask(F)
     border=np.zeros_like(M); border[:3]=border[-3:]=True; border[:,:3]=border[:,-3:]=True
-    nearb=cv2.dilate(border.astype(np.uint8),disk(8))>0
+    nearb=cv2.dilate(border.astype(np.uint8),disk(28))>0
     # A bites / gaps (incl. beside tape)
     bites=(cv2.morphologyEx(M.astype(np.uint8),cv2.MORPH_CLOSE,disk(6))>0)&~M&~nearb
     A=comps(bites,30)
